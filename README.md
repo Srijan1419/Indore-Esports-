@@ -1,62 +1,42 @@
- Indore Esports Community Website
+# Indore Esports: college front-end project
 
-Project Overview
-The Indore Esports Community website is a fully responsive front-end platform designed to bring together esports enthusiasts. It provides features such as tournament listings, real-time leaderboards, team profiles, and dynamic content updates, enhancing user engagement within the gaming community.
+A single-page esports community website built as a college project. It shows tournaments, a leaderboard, teams, a countdown and a contact form.
 
-Features
-Responsive Design – Built with HTML, CSS, and Bootstrap for seamless adaptation across devices.
-Tournament System – Displays upcoming tournaments with filtering options and registration modals.
-Leaderboard – Showcases top players ranked by performance.
-Teams Section – Lists professional esports teams with stats.
-Countdown Timer – Displays time remaining until the next major tournament.
-User Authentication Modals** – Login and registration forms using Bootstrap.
-Contact Form – Allows users to reach out for inquiries.
-Dynamic Rendering – Utilizes JavaScript to populate tournament cards, leaderboard data, and teams dynamically.
+**It is a front-end demo with sample data and no backend.** Nothing is real-time, and nothing is saved or sent anywhere.
 
-Technologies Used
-HTML5, CSS3, JavaScript – Core web technologies for structure and interactivity.
-Bootstrap 5 – For responsive design and layout.
-Font Awesome – Icons for improved UI aesthetics.
-Google Fonts – Custom typography for a modern look.
+## How it was built
+I built the original page by hand, writing every line myself, as a college project. The 2026 cleanup described below was done with Claude Code.
 
-Installation & Usage
-Prerequisites
-- A modern web browser (Google Chrome, Firefox, Edge, etc.)
-- A local development server (optional) like **Live Server** in VS Code for better performance.
+## Sample data
+- The tournaments, leaderboard handles, team names and stats are all made up. Any resemblance to real players or teams is a coincidence.
+- Tournament dates are set relative to today when the page loads, so there are always two upcoming and two ended examples.
+- Logins, registration, tournament registration and the contact form are demos. They show a message and do not store or send anything. The page says so wherever it applies.
 
- Steps to Run Locally
-1. Clone the repository (if applicable) or download the project files.
-   ```sh
-   git clone <repository-url>
-   ```
-2. Navigate to the project folder
-   ```sh
-   cd IndoreEsportsCommunity
-   ```
-3. Open `Project_v4.html` in a browser
-   - Simply double-click the `Project_v4.html` file.
-   - OR, open it in VS Code and use the Live Server extension for better performance.
- File Structure
+## What works
+- Tournament cards with search and filters by game and by status (upcoming or ended). Ended tournaments are greyed out, marked "Ended" and cannot be registered for.
+- A countdown to the next upcoming tournament. When none is left, it says "No upcoming tournament".
+- Leaderboard and team sections, built from the sample data in `app.js`.
+- A layout that fits a 390 px wide phone screen without sideways scrolling.
 
-/ProjectFolder
-│── Project_v4.html  # Main HTML file
-│── /assets          # Folder for images and icons (if applicable)
-│── /css             # Stylesheets (if applicable)
-│── /js              # JavaScript files (if applicable)
-``
- How to Customize
-- Modify Tournament Data: Update the `tournaments` array in the JavaScript section.
-- Add More Teams: Edit the `teamsData` array to include new teams.
-- Change Styles: Modify the CSS rules inside the `<style>` section in `Project_v4.html`.
+## What does not
+- No accounts, no database, no server and no live updates.
+- No tests.
+- The page loads Bootstrap, Font Awesome and Google Fonts from CDNs, so it needs an internet connection. The Bootstrap and Font Awesome files are pinned with integrity hashes.
 
-Future Enhancements
-- Backend integration for user authentication.
-- Database support for dynamic leaderboard and tournament data.
-- API-based real-time tournament updates.
-License
-This project is open-source. Feel free to use and modify it as needed.
- Contact
-For any inquiries or contributions, reach out via:
-- Email: srijan1419@gmail.com
-- GitHub: https://github.com/Srijan1419
+## Run it
+Open `index.html` in a browser. Optionally, from this folder run `python -m http.server` and visit http://localhost:8000.
 
+## Files
+- `index.html`: the page and its styles
+- `app.js`: sample data and behaviour
+
+## Technologies
+HTML, CSS, JavaScript, Bootstrap 5.3, Font Awesome 6 and Google Fonts (Poppins).
+
+## What changed in this cleanup
+- `Project_v4.html` was renamed to `index.html`.
+- Real-looking names and stats were replaced with made-up samples, and the page now says so.
+- Tournaments now have an ended state, and the countdown no longer shows negative numbers.
+- The login no longer saves an email address in the browser. Old saved values are removed when the page loads.
+- Missing image files (team logos and a hero photo) were replaced with a CSS badge and a gradient.
+- Dead social links were removed.
