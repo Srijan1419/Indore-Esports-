@@ -3,11 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Indore Esports Community</title>
+    <title>Indore Esports: college project (sample data)</title>
+    <meta name="description" content="A front-end college project: a sample esports community page with sample data and demo forms. No backend." />
     <!-- External CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
       rel="stylesheet"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+      crossorigin="anonymous"
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
@@ -16,6 +19,8 @@
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
       rel="stylesheet"
+      integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS"
+      crossorigin="anonymous"
     />
     <style>
       /* Global Variables & Base Styles */
@@ -105,8 +110,7 @@
 
       /* Hero Section with Animated Text & Button */
       .hero {
-        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-          url("6057485.jpg") no-repeat center center/cover;
+        background: linear-gradient(135deg, #1a1a1a 0%, #3a1a0a 100%);
         height: 100vh;
         color: #fff;
         display: flex;
@@ -363,6 +367,30 @@
           margin: 10px 0;
         }
       }
+      .demo-banner {
+        position: relative;
+        z-index: 1100;
+        background: #fff3cd;
+        color: #4a3b00;
+        text-align: center;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+        margin-top: 56px;
+      }
+      .tournament-card.ended { opacity: 0.65; }
+      .team-badge {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+      .sample-note { font-size: 0.85rem; opacity: 0.8; }
     </style>
   </head>
   <body>
@@ -372,7 +400,7 @@
     </div>
 
     <!-- Notification -->
-    <div id="notification" class="notification"></div>
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
@@ -415,6 +443,11 @@
       </div>
     </nav>
 
+    <div class="demo-banner" role="note">
+      College project with sample data. Logins and forms are demos: nothing is
+      checked, saved or sent.
+    </div>
+
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="container">
@@ -427,8 +460,8 @@
     <!-- Tournament Timer Section -->
     <section class="py-5 bg-dark text-white">
       <div class="container text-center">
-        <h3>Next Tournament Starts In:</h3>
-        <div class="d-flex justify-content-center gap-4 mt-4">
+        <h3 id="countdownTitle">Next Tournament Starts In:</h3>
+        <div id="countdownItems" class="d-flex justify-content-center gap-4 mt-4">
           <div class="countdown-item">
             <span id="days" class="h2">00</span>
             <p>Days</p>
@@ -452,7 +485,8 @@
     <!-- Tournaments Section with Filtering -->
     <section id="tournaments" class="py-5">
       <div class="container">
-        <h2 class="text-center mb-5">Upcoming Tournaments</h2>
+        <h2 class="text-center mb-2">Tournaments</h2>
+        <p class="text-center sample-note mb-4">Sample data</p>
         <div class="mb-4 text-center">
           <input
             type="text"
@@ -471,6 +505,16 @@
             <option value="FIFA 24">FIFA 24</option>
             <option value="BGMI">BGMI</option>
           </select>
+          <select
+            id="statusFilter"
+            class="form-select d-inline-block"
+            style="max-width: 200px"
+            aria-label="Filter by status"
+          >
+            <option value="">Upcoming and ended</option>
+            <option value="upcoming">Upcoming only</option>
+            <option value="ended">Ended only</option>
+          </select>
         </div>
         <div class="row" id="tournamentCards">
           <!-- Dynamically populated -->
@@ -481,7 +525,8 @@
     <!-- Leaderboard Section -->
     <section id="leaderboard" class="leaderboard-section">
       <div class="container">
-        <h2 class="text-center mb-5">Top Players</h2>
+        <h2 class="text-center mb-2">Top Players</h2>
+        <p class="text-center sample-note mb-5">Sample data: made-up handles</p>
         <div class="leaderboard-table">
           <table class="table table-dark">
             <thead>
@@ -503,7 +548,8 @@
     <!-- Teams Section -->
     <section id="teams" class="py-5 bg-dark">
       <div class="container">
-        <h2 class="text-center mb-5 text-white">Professional Teams</h2>
+        <h2 class="text-center mb-2 text-white">Teams</h2>
+        <p class="text-center sample-note mb-5 text-white">Sample data: made-up teams and stats</p>
         <div class="row" id="teamsContainer">
           <!-- Dynamically populated -->
         </div>
@@ -513,7 +559,8 @@
     <!-- Contact Section -->
     <section class="contact" id="contact">
       <div class="container">
-        <h2 class="text-center mb-5">Get in Touch</h2>
+        <h2 class="text-center mb-2">Get in Touch</h2>
+        <p class="text-center sample-note mb-5">Demo form: the message is not sent anywhere</p>
         <form id="contactForm">
           <div class="row">
             <div class="col-md-6 mb-3">
@@ -555,7 +602,7 @@
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Login</h5>
+            <h5 class="modal-title">Login (demo)</h5>
             <button
               type="button"
               class="btn-close"
@@ -564,6 +611,7 @@
           </div>
           <div class="modal-body">
             <form id="loginForm">
+              <p class="sample-note">Demo only: there are no accounts. Nothing you type is checked or saved.</p>
               <div class="mb-3">
                 <input
                   type="email"
@@ -601,7 +649,7 @@
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Register</h5>
+            <h5 class="modal-title">Register (demo)</h5>
             <button
               type="button"
               class="btn-close"
@@ -610,6 +658,7 @@
           </div>
           <div class="modal-body">
             <form id="registerForm">
+              <p class="sample-note">Demo only: no account is created and nothing is saved.</p>
               <div class="mb-3">
                 <input
                   type="text"
@@ -656,7 +705,7 @@
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Tournament Registration</h5>
+            <h5 class="modal-title">Tournament Registration (demo)</h5>
             <button
               type="button"
               class="btn-close"
@@ -665,6 +714,7 @@
           </div>
           <div class="modal-body">
             <form id="tournamentRegForm">
+              <p class="sample-note">Demo only: nothing is saved or sent.</p>
               <div class="mb-3">
                 <input
                   type="text"
@@ -700,305 +750,16 @@
     <!-- Footer -->
     <footer class="footer">
       <div class="container">
-        <div class="social-links">
-          <a href="#"><i class="fab fa-facebook"></i></a>
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fab fa-discord"></i></a>
-        </div>
-        <p>&copy; 2025 Indore Esports. All rights reserved.</p>
+        <p>A college front-end project. Sample data only; not an official community page.</p>
       </div>
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      // Sample Data
-      const tournaments = [
-        {
-          id: 1,
-          name: "Valorant Championship",
-          game: "Valorant",
-          prizePool: "₹50,000",
-          date: "2025-04-09",
-          slots: 16,
-          icon: "fas fa-gamepad",
-        },
-        {
-          id: 2,
-          name: "FIFA Showdown",
-          game: "FIFA 24",
-          prizePool: "₹30,000",
-          date: "2025-03-19",
-          slots: 32,
-          icon: "fas fa-futbol",
-        },
-        {
-          id: 3,
-          name: "BGMI Battle Royale",
-          game: "BGMI",
-          prizePool: "₹40,000",
-          date: "2025-02-28",
-          slots: 25,
-          icon: "fas fa-crosshairs",
-        },
-      ];
-      const leaderboardData = [
-        { rank: 1, player: "SrijanDoper", game: "BGMI", points: 2500 },
-        { rank: 2, player: "SanjaySniper", game: "BGMI", points: 2300 },
-        { rank: 3, player: "SattuKing", game: "FIFA 24", points: 2100 },
-        { rank: 4, player: "ShivamPro", game: "Valorant", points: 2000 },
-        { rank: 5, player: "LegendarySudhanshu", game: "BGMI", points: 1900 },
-      ];
-      const teamsData = [
-        {
-          name: "56 Slayers",
-          logo: "56_Slayer.jpeg",
-          wins: 45,
-          tournaments: 60,
-          players: 15,
-        },
-        {
-          name: "Sev Power",
-          logo: "Sev_Power.jpeg",
-          wins: 38,
-          tournaments: 55,
-          players: 12,
-        },
-        {
-          name: "Indori Deathrow",
-          logo: "Indor_Deathrow.jpeg",
-          wins: 42,
-          tournaments: 58,
-          players: 14,
-        },
-      ];
-
-      document.addEventListener("DOMContentLoaded", () => {
-        setTimeout(() => {
-          document.getElementById("loader").style.display = "none";
-        }, 1000);
-        renderTournaments(tournaments);
-        initializeLeaderboard();
-        initializeTeams();
-        initializeCountdown();
-        initializeEventListeners();
-      });
-
-      function renderTournaments(data) {
-        const container = document.getElementById("tournamentCards");
-        container.innerHTML = data
-          .map(
-            (tournament) => `
-          <div class="col-md-4 mb-4">
-            <div class="tournament-card">
-              <i class="${
-                tournament.icon
-              } mb-3" style="font-size: 2rem; color: var(--primary-color);"></i>
-              <h5>${tournament.name}</h5>
-              <p>${tournament.game}</p>
-              <div class="tournament-details">
-                <p>Prize Pool: ${tournament.prizePool}</p>
-                <p>Date: ${new Date(tournament.date).toLocaleDateString()}</p>
-                <p>Available Slots: ${tournament.slots}</p>
-              </div>
-              <button class="btn btn-warning mt-3" onclick="openTournamentRegistration(${
-                tournament.id
-              })">
-                Register Now
-              </button>
-            </div>
-          </div>
-        `
-          )
-          .join("");
-      }
-
-      function filterTournaments() {
-        const searchValue = document
-          .getElementById("tournamentSearch")
-          .value.toLowerCase();
-        const gameValue = document.getElementById("gameFilter").value;
-        const filtered = tournaments.filter((tournament) => {
-          const matchesSearch =
-            tournament.name.toLowerCase().includes(searchValue) ||
-            tournament.game.toLowerCase().includes(searchValue);
-          const matchesGame = gameValue ? tournament.game === gameValue : true;
-          return matchesSearch && matchesGame;
-        });
-        renderTournaments(filtered);
-      }
-
-      function initializeLeaderboard() {
-        const tbody = document.getElementById("leaderboardBody");
-        tbody.innerHTML = leaderboardData
-          .map(
-            (player) => `
-          <tr>
-            <td>${player.rank}</td>
-            <td>${player.player}</td>
-            <td>${player.game}</td>
-            <td>${player.points}</td>
-          </tr>
-        `
-          )
-          .join("");
-      }
-
-      function initializeTeams() {
-        const container = document.getElementById("teamsContainer");
-        container.innerHTML = teamsData
-          .map(
-            (team) => `
-          <div class="col-md-4 mb-4">
-            <div class="team-card text-center">
-              <img src="${team.logo}" alt="${team.name}" class="team-logo mb-2">
-              <h4>${team.name}</h4>
-              <div class="team-stats">
-                <div>
-                  <h5>${team.wins}</h5>
-                  <p>Wins</p>
-                </div>
-                <div>
-                  <h5>${team.tournaments}</h5>
-                  <p>Tournaments</p>
-                </div>
-                <div>
-                  <h5>${team.players}</h5>
-                  <p>Players</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-          )
-          .join("");
-      }
-
-      function initializeCountdown() {
-        const daysEl = document.getElementById("days"),
-          hoursEl = document.getElementById("hours"),
-          minutesEl = document.getElementById("minutes"),
-          secondsEl = document.getElementById("seconds");
-        function updateCountdown() {
-          const tournamentDate = new Date("2025-02-28T00:00:00").getTime(),
-            now = Date.now(),
-            distance = tournamentDate - now,
-            days = Math.floor(distance / (1000 * 60 * 60 * 24)),
-            hours = Math.floor(
-              (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-            ),
-            minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-            seconds = Math.floor((distance % (1000 * 60)) / 1000);
-          daysEl.textContent = String(days).padStart(2, "0");
-          hoursEl.textContent = String(hours).padStart(2, "0");
-          minutesEl.textContent = String(minutes).padStart(2, "0");
-          secondsEl.textContent = String(seconds).padStart(2, "0");
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-      }
-
-      function initializeEventListeners() {
-        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-          anchor.addEventListener("click", function (e) {
-            const href = this.getAttribute("href");
-            if (href !== "#" && !href.includes("Modal")) {
-              e.preventDefault();
-              const target = document.getElementById(href.substring(1));
-              if (target)
-                window.scrollTo({
-                  top: target.offsetTop - 70,
-                  behavior: "smooth",
-                });
-            }
-          });
-        });
-        window.addEventListener("scroll", () => {
-          const navbar = document.querySelector(".navbar");
-          navbar.classList.toggle("navbar-scrolled", window.scrollY > 50);
-        });
-        document
-          .getElementById("tournamentSearch")
-          .addEventListener("input", filterTournaments);
-        document
-          .getElementById("gameFilter")
-          .addEventListener("change", filterTournaments);
-        document
-          .getElementById("contactForm")
-          .addEventListener("submit", handleContactForm);
-        document
-          .getElementById("loginForm")
-          .addEventListener("submit", handleLogin);
-        document
-          .getElementById("registerForm")
-          .addEventListener("submit", handleRegistration);
-        document
-          .getElementById("tournamentRegForm")
-          .addEventListener("submit", handleTournamentRegistration);
-      }
-
-      function handleContactForm(e) {
-        e.preventDefault();
-        showNotification("Message sent successfully!", "success");
-        e.target.reset();
-      }
-      function handleLogin(e) {
-        e.preventDefault();
-        const formData = new FormData(e.target);
-        localStorage.setItem(
-          "user",
-          JSON.stringify({ email: formData.get("email") })
-        );
-        showNotification("Login successful!", "success");
-        bootstrap.Modal.getInstance(
-          document.getElementById("loginModal")
-        ).hide();
-      }
-      function handleRegistration(e) {
-        e.preventDefault();
-        showNotification("Registration successful!", "success");
-        bootstrap.Modal.getInstance(
-          document.getElementById("registerModal")
-        ).hide();
-      }
-      function handleTournamentRegistration(e) {
-        e.preventDefault();
-        const formData = new FormData(e.target);
-        const registrations = JSON.parse(
-          localStorage.getItem("registrations") || "[]"
-        );
-        registrations.push({
-          teamName: formData.get("teamName"),
-          email: formData.get("email"),
-          tournament: formData.get("tournament"),
-          date: new Date().toISOString(),
-        });
-        localStorage.setItem("registrations", JSON.stringify(registrations));
-        showNotification("Tournament registration successful!", "success");
-        bootstrap.Modal.getInstance(
-          document.getElementById("tournamentRegModal")
-        ).hide();
-      }
-
-      function openTournamentRegistration(tournamentId) {
-        const tournament = tournaments.find((t) => t.id === tournamentId);
-        if (tournament) {
-          const select = document.querySelector("#tournamentRegForm select");
-          select.innerHTML = `<option value="${tournament.id}">${tournament.name}</option>`;
-          new bootstrap.Modal(
-            document.getElementById("tournamentRegModal")
-          ).show();
-        }
-      }
-      function showNotification(message, type) {
-        const notification = document.getElementById("notification");
-        notification.textContent = message;
-        notification.className = `notification ${type} show`;
-        setTimeout(() => {
-          notification.classList.remove("show");
-        }, 3000);
-      }
-    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="app.js"></script>
   </body>
 </html>
