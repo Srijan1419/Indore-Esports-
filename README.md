@@ -4,6 +4,9 @@ A single-page esports community website built as a college project. It shows tou
 
 **It is a front-end demo with sample data and no backend.** Nothing is real-time, and nothing is saved or sent anywhere.
 
+## How it was built
+I built the original page by hand, writing every line myself, as a college project. The 2026 cleanup described below was done with Claude Code.
+
 ## Sample data
 - The tournaments, leaderboard handles, team names and stats are all made up. Any resemblance to real players or teams is a coincidence.
 - Tournament dates are set relative to today when the page loads, so there are always two upcoming and two ended examples.
